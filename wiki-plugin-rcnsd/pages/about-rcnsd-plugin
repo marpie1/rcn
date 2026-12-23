@@ -1,0 +1,242 @@
+{
+  "title": "About Rcnsd Plugin",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60001",
+      "text": "The Rcnsd plugin puts a system dynamics model on a page: a stock-and-flow drawing that runs. The item holds the model itself, the Vensim .mdl text, so the page carries it wherever it is forked, the way an RCN Graph item holds its graph."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60002",
+      "text": "On the page the model is drawn as Vensim laid it out, run, and shown: each stock has a small line of how it changed, every name shows its value, and a slider moves through time. Click a name to put it on the graph below; hover for its equation."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60003",
+      "text": "A walk reads the model step by step, out loud if you like: it lights the names it talks about, can play the run forward and turn a knob to show what changes, and ends with a question for the group. Space plays, the arrows step, Esc stops."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f6000a",
+      "text": "The page's owner can write walks right here, without the full tool. + New walk starts one; ✎ Edit walk on an open walk turns its words into a box. For each step: write what to say, click names in the drawing to put them on the graph and press Light the names on the graph (or Light everything), move the slider and press Show this time or Play the run up to this time, and tick A question for the group for a closing question. + Step after this, the arrows and Delete this step arrange the steps. ✓ Done saves the walk to the page."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60004",
+      "text": "Open ↗ opens the full tool with this model: knobs for every fixed number, graphs and a table, other run settings, and the walk editor. Its → Save to wiki item button sends the model, its walks, and the knobs, graphs and run settings back into this item."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60005",
+      "text": "To start one, add an RCN System Dynamics item from the Factory and drop a Vensim .mdl file on it, or open the tool from it and save a model back. Dropping a walks file (.sdwalks.json) on an item that holds a model adds its walks."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60006",
+      "text": "The example below is the model Marc Pierson and Kerry made to replace the consulting model with something that could reach a million neighbourhoods: See One, Do One, Teach One. Press its walk."
+    },
+    {
+      "type": "rcnsd",
+      "id": "a1b2c3d4e5f60007",
+      "text": "SODOTO: See One, Do One, Teach One",
+      "mdl": "{UTF-8}\r\n\"Ave. Time Spent Doing\"=\r\n\t2\r\n\t~\tWeeks\r\n\t~\t\t|\r\n\r\n\"Ave. Time Spent Teaching\"=\r\n\t2\r\n\t~\tWeeks\r\n\t~\t\t|\r\n\r\nCertified Teacher Abandon Rate=\r\n\t0.01\r\n\t~\tFraction/Week\r\n\t~\t\t|\r\n\r\nCertified Teachers= INTEG (\r\n\tSucceded as Teacher-Leakage From Certified Teachers,\r\n\t\t30)\r\n\t~\tPersons\r\n\t~\t\t|\r\n\r\nDoing One=\r\n\tPupils Having Seen One/\"Ave. Time Spent Doing\"\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nEarly Abandonment Rate=\r\n\t0.1\r\n\t~\tFraction/Week\r\n\t~\t\t|\r\n\r\nLate Abandonment Rate=\r\n\t0.1\r\n\t~\tLate Abandonment Ratio\r\n\t~\t\t|\r\n\r\nLeakage From Certified Teachers=\r\n\tCertified Teachers*Certified Teacher Abandon Rate\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nLeakage from Seeing One=\r\n\tPupils Having Seen One*Seeing Abandon Rate\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nNew Pupil=\r\n\tCertified Teachers*\"New Pupils / Teacher\"*Request Acceptance Rate\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\n\"New Pupils / Teacher\"=\r\n\t0.25\r\n\t~\tPersons\r\n\t~\t\t|\r\n\r\nPupils Having Done One= INTEG (\r\n\tDoing One+Return to Teaching-Pupils Quitting Before Teaching-Return to Seeing-Teaching One\\\r\n\t\t,\r\n\t\t1)\r\n\t~\tPersons\r\n\t~\t\t|\r\n\r\nPupils Having Seen One= INTEG (\r\n\tNew Pupil+Return to Seeing-Doing One-Leakage from Seeing One,\r\n\t\t2)\r\n\t~\tPersons\r\n\t~\t\t|\r\n\r\nPupils Having Taught One= INTEG (\r\n\tTeaching One-Pupils Quitting Before Certification as Teacher-Return to Teaching-Succeded as Teacher\\\r\n\t\t,\r\n\t\t1)\r\n\t~\tPersons\r\n\t~\t\t|\r\n\r\nPupils Quitting Before Certification as Teacher=\r\n\tPupils Having Taught One*Late Abandonment Rate\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nPupils Quitting Before Teaching=\r\n\tPupils Having Done One*Early Abandonment Rate\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nRequest Acceptance Rate=\r\n\t0.9\r\n\t~\tFraction/Week\r\n\t~\tFrequence of Civic Action\r\n\t|\r\n\r\nReturn to Seeing=\r\n\t0\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nReturn to Teaching=\r\n\t0\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nSeeing Abandon Rate=\r\n\t0.3\r\n\t~\tFraction/Week\r\n\t~\t\t|\r\n\r\nSucceded as Teacher=\r\n\tPupils Having Taught One/Time to See Result\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nTeaching One=\r\n\tPupils Having Done One/\"Ave. Time Spent Teaching\"\r\n\t~\tPersons/Week\r\n\t~\t\t|\r\n\r\nTime to See Result=\r\n\t2\r\n\t~\tWeeks\r\n\t~\t\t|\r\n\r\n********************************************************\r\n\t.Control\r\n********************************************************~\r\n\t\tSimulation Control Parameters\r\n\t|\r\n\r\nFINAL TIME  = 100\r\n\t~\tWeek\r\n\t~\tThe final time for the simulation.\r\n\t|\r\n\r\nINITIAL TIME  = 0\r\n\t~\tWeek\r\n\t~\tThe initial time for the simulation.\r\n\t|\r\n\r\nSAVEPER  = \r\n        TIME STEP \r\n\t~\tWeek [0,?]\r\n\t~\tThe frequency with which output is stored.\r\n\t|\r\n\r\nTIME STEP  = 1\r\n\t~\tWeek [0,?]\r\n\t~\tThe time step for the simulation.\r\n\t|\r\n\r\n\\\\\\---/// Sketch information - do not modify anything except names\r\nV300  Do not put anything below this section - it will be ignored\r\n*View 1\r\n$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,3\r\n10,1,\"New Pupils / Teacher\",117,485,44,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,2,1,27,0,0,0,0,0,64,0,-1--1--1,,1|(125,452)|\r\n10,3,Pupils Having Seen One,-3,336,61,28,3,131,0,0,0,0,0,0,0,0,0,0,0,0\r\n10,4,Pupils Having Done One,204,340,56,31,3,131,0,0,0,0,0,0,0,0,0,0,0,0\r\n10,5,Pupils Having Taught One,404,341,59,28,3,131,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,6,8,4,4,0,0,22,0,0,0,-1--1--1,,1|(129,336)|\r\n1,7,8,3,100,0,0,22,0,0,0,-1--1--1,,1|(77,336)|\r\n11,8,772,105,336,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,9,Doing One,105,357,35,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,10,12,5,4,0,0,22,0,0,0,-1--1--1,,1|(328,341)|\r\n1,11,12,4,100,0,0,22,0,0,0,-1--1--1,,1|(275,341)|\r\n11,12,420,301,341,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,13,Teaching One,301,360,44,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,14,16,4,4,0,0,22,0,0,0,-1--1--1,,3|(508,487)|(508,487)|(204,487)|\r\n1,15,16,5,100,0,0,22,0,0,0,-1--1--1,,1|(580,341)|\r\n11,16,750,580,487,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,17,Return to Teaching,580,508,59,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n10,18,Certified Teachers,633,341,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,19,21,18,4,0,0,22,0,0,0,-1--1--1,,1|(565,341)|\r\n1,20,21,5,100,0,0,22,0,0,0,-1--1--1,,1|(491,341)|\r\n11,21,332,529,341,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,22,Succeded as Teacher,529,368,41,19,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n12,23,48,76,393,12,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,24,26,3,4,0,0,22,0,0,0,-1--1--1,,1|(137,336)|\r\n1,25,26,23,100,0,0,22,0,0,0,-1--1--1,,1|(107,396)|\r\n11,26,48,137,396,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,27,New Pupil,137,415,36,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,28,18,27,1,0,0,0,0,64,0,-1--1--1,,1|(532,569)|\r\n12,29,48,488,264,12,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,30,32,29,4,0,0,22,0,0,0,-1--1--1,,1|(488,292)|\r\n1,31,32,4,100,0,0,22,0,0,0,-1--1--1,,1|(369,320)|\r\n11,32,48,488,320,8,8,33,3,0,0,4,0,0,0,0,0,0,0,0,0\r\n10,33,Pupils Quitting Before Teaching,549,320,53,19,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n12,34,48,687,260,12,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,35,37,34,4,0,0,22,0,0,0,-1--1--1,,1|(687,289)|\r\n1,36,37,5,100,0,0,22,0,0,0,-1--1--1,,1|(572,319)|\r\n11,37,48,687,319,8,8,33,3,0,0,4,0,0,0,0,0,0,0,0,0\r\n10,38,Pupils Quitting Before Certification as Teacher,772,319,75,19,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n10,39,Early Abandonment Rate,375,267,64,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,40,39,32,0,0,0,0,0,64,0,-1--1--1,,1|(441,300)|\r\n10,41,Late Abandonment Rate,599,253,64,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,42,41,37,0,0,0,0,0,64,0,-1--1--1,,1|(645,288)|\r\n1,43,45,3,4,0,0,22,0,0,0,-1--1--1,,3|(248,485)|(248,484)|(-3,484)|\r\n1,44,45,4,100,0,0,22,0,0,0,-1--1--1,,1|(380,340)|\r\n11,45,486,380,485,8,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0\r\n10,46,Return to Seeing,380,504,52,11,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n10,47,Request Acceptance Rate,88,185,55,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,48,47,26,0,0,0,0,0,64,0,-1--1--1,,1|(111,289)|\r\n10,49,\"Ave. Time Spent Doing\",243,551,56,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,50,49,8,0,0,0,0,0,64,0,-1--1--1,,1|(173,444)|\r\n10,51,\"Ave. Time Spent Teaching\",467,608,56,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,52,51,12,0,0,0,0,0,64,0,-1--1--1,,1|(384,473)|\r\n10,53,Time to See Result,689,592,59,11,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,54,53,21,0,0,0,0,0,64,0,-1--1--1,,1|(611,469)|\r\n1,55,3,8,1,0,0,0,0,64,0,-1--1--1,,1|(61,268)|\r\n1,56,4,12,1,0,0,0,0,64,0,-1--1--1,,1|(265,293)|\r\n1,57,5,21,1,0,0,0,0,64,0,-1--1--1,,1|(497,288)|\r\n1,58,4,32,1,0,0,0,0,64,0,-1--1--1,,1|(459,331)|\r\n1,59,5,37,1,0,0,0,0,64,0,-1--1--1,,1|(656,344)|\r\n12,60,48,927,215,12,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,61,63,60,4,0,0,22,0,0,0,-1--1--1,,1|(933,263)|\r\n1,62,63,18,100,0,0,22,0,0,0,-1--1--1,,1|(933,341)|\r\n11,63,48,933,312,8,8,33,3,0,0,4,0,0,0,0,0,0,0,0,0\r\n10,64,Leakage From Certified Teachers,1000,312,59,19,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n12,65,48,260,243,12,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,66,68,65,4,0,0,22,0,0,0,-1--1--1,,1|(260,276)|\r\n1,67,68,3,100,0,0,22,0,0,0,-1--1--1,,1|(155,309)|\r\n11,68,48,260,309,8,8,33,3,0,0,4,0,0,0,0,0,0,0,0,0\r\n10,69,Leakage from Seeing One,313,309,45,19,40,3,0,0,-1,0,0,0,0,0,0,0,0,0\r\n1,70,18,64,1,0,0,0,0,64,0,-1--1--1,,1|(876,301)|\r\n1,71,3,68,1,0,0,0,0,64,0,-1--1--1,,1|(213,337)|\r\n10,72,Seeing Abandon Rate,200,236,53,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n10,73,Certified Teacher Abandon Rate,824,239,56,19,8,3,0,0,0,0,0,0,0,0,0,0,0,0\r\n1,74,72,68,0,0,0,0,0,64,0,-1--1--1,,1|(229,272)|\r\n1,75,73,64,0,0,0,0,0,64,0,-1--1--1,,1|(905,272)|\r\n12,77,0,349,89,65,19,8,7,0,0,-1,0,0,0,0,0,0,0,0,0\r\nLead Neighborhood Activists\r\n///---\\\\\\\r\n:L<%^E!@\r\n1:OutputsSODOTOv5.vdfx\r\n4:Time\r\n5:Certified Teachers\r\n9:OutputsSODOTOv5\r\n19:100,0\r\n24:0\r\n25:100\r\n26:100\r\n23:0\r\n15:0,0,0,0,0,0\r\n27:0,\r\n34:0,\r\n42:1\r\n72:0\r\n73:0\r\n35:Date\r\n36:YYYY-MM-DD\r\n37:2000\r\n38:1\r\n39:1\r\n40:3\r\n41:0\r\n95:0\r\n96:0\r\n77:0\r\n78:0\r\n93:0\r\n94:0\r\n92:0\r\n91:0\r\n90:0\r\n87:0\r\n75:\r\n43:\r\n",
+      "fileName": "SODOTOv4.mdl",
+      "walks": [
+        {
+          "name": "Can SODOTO reach a million neighbourhoods?",
+          "steps": [
+            {
+              "say": "Marc and Kerry built this model to answer one question. Could See One, Do One, Teach One reach a million neighbourhoods, where a consulting model never could? A consulting model reaches only as many places as it has consultants. Here, everyone who learns goes on to teach.",
+              "all": true,
+              "time": 0,
+              "graph": [
+                "Certified Teachers"
+              ]
+            },
+            {
+              "say": "The four boxes hold people at each stage. People who have seen it done once. People who have done it once. People who have taught it once. And certified teachers. A box like this is called a stock: it fills and empties over time.",
+              "names": [
+                "Pupils Having Seen One",
+                "Pupils Having Done One",
+                "Pupils Having Taught One",
+                "Certified Teachers"
+              ],
+              "time": 0
+            },
+            {
+              "say": "It starts with the teachers. Each one takes on a new pupil about every four weeks, and nine in ten requests are accepted. With 30 teachers, that is 6.75 new pupils a week flowing into the first box.",
+              "names": [
+                "Certified Teachers",
+                "New Pupil",
+                "New Pupils / Teacher",
+                "Request Acceptance Rate",
+                "Pupils Having Seen One"
+              ],
+              "time": 0
+            },
+            {
+              "say": "After about two weeks of watching, a pupil does it themselves, and moves into the next box.",
+              "names": [
+                "Pupils Having Seen One",
+                "Doing One",
+                "Ave. Time Spent Doing",
+                "Pupils Having Done One"
+              ]
+            },
+            {
+              "say": "After about two more weeks of doing, they teach it to someone else.",
+              "names": [
+                "Pupils Having Done One",
+                "Teaching One",
+                "Ave. Time Spent Teaching",
+                "Pupils Having Taught One"
+              ]
+            },
+            {
+              "say": "About two weeks after teaching, once the result shows, they are certified, and join the teachers.",
+              "names": [
+                "Pupils Having Taught One",
+                "Succeded as Teacher",
+                "Time to See Result",
+                "Certified Teachers"
+              ]
+            },
+            {
+              "say": "That closes the circle. More teachers take on more pupils, who become more teachers. A circle that feeds itself like this is called a reinforcing loop. It is what lets SODOTO grow faster and faster.",
+              "names": [
+                "Certified Teachers",
+                "New Pupil",
+                "Pupils Having Seen One",
+                "Doing One",
+                "Pupils Having Done One",
+                "Teaching One",
+                "Pupils Having Taught One",
+                "Succeded as Teacher"
+              ]
+            },
+            {
+              "say": "But people drop out at every stage. Three in ten a week of those who have only seen it. One in ten a week of those doing and those teaching. And one in a hundred certified teachers a week. These leaks push against the loop.",
+              "names": [
+                "Leakage from Seeing One",
+                "Seeing Abandon Rate",
+                "Pupils Quitting Before Teaching",
+                "Early Abandonment Rate",
+                "Pupils Quitting Before Certification as Teacher",
+                "Late Abandonment Rate",
+                "Leakage From Certified Teachers",
+                "Certified Teacher Abandon Rate"
+              ]
+            },
+            {
+              "say": "Watch the first hundred weeks. The loop wins. Thirty teachers become 45 by week 10, 540 by week 50, and almost 12,000 by week 100. By then the number of teachers doubles about every 12 weeks.",
+              "names": [
+                "Pupils Having Seen One",
+                "Pupils Having Done One",
+                "Pupils Having Taught One",
+                "Certified Teachers"
+              ],
+              "graph": [
+                "Certified Teachers",
+                "Pupils Having Seen One",
+                "Pupils Having Done One",
+                "Pupils Having Taught One"
+              ],
+              "run": [
+                0,
+                100
+              ],
+              "seconds": 7
+            },
+            {
+              "say": "Keep going. The model reaches a million certified teachers at week 172, about three and a third years after starting with 30.",
+              "names": [
+                "Certified Teachers"
+              ],
+              "graph": [
+                "Certified Teachers"
+              ],
+              "final": 180,
+              "run": [
+                0,
+                180
+              ],
+              "seconds": 6
+            },
+            {
+              "say": "One number decides whether any of this happens: how long teachers stay. Here they leave at 10 in a hundred a week, so they stay about ten weeks. Now the loop no longer feeds itself. Thirty teachers fall to 19 by week 100, and keep falling. The tipping point is close to ten weeks: a teacher has to stay longer than that to bring at least one new teacher through before leaving. Try the knob yourself.",
+              "names": [
+                "Certified Teacher Abandon Rate",
+                "Leakage From Certified Teachers",
+                "Certified Teachers"
+              ],
+              "graph": [
+                "Certified Teachers"
+              ],
+              "set": {
+                "Certified Teacher Abandon Rate": 0.1
+              },
+              "run": [
+                0,
+                100
+              ],
+              "seconds": 6
+            },
+            {
+              "say": "Two paths are switched off: Return to Seeing and Return to Teaching. They would let someone who struggled go back a stage and try again. In this version, nobody does.",
+              "names": [
+                "Return to Seeing",
+                "Return to Teaching"
+              ],
+              "time": 100
+            },
+            {
+              "say": "What does the model leave out? It counts teachers, not neighbourhoods. Is a million teachers a million neighbourhoods? And nothing here runs out: there are always more people willing to learn. In a real place, what would slow the loop down?",
+              "all": true,
+              "ask": true,
+              "time": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60008",
+      "text": "The drawing, the engine and the Vensim reader are the same code the full tool uses, so a model looks and runs the same in both. The engine was checked against PySD, the open-source Python runner for Vensim models: on this model every variable matches at every week. The page loads math.js from cdnjs.cloudflare.com to run the equations."
+    },
+    {
+      "type": "paragraph",
+      "id": "a1b2c3d4e5f60009",
+      "text": "Not handled yet: subscripts, data variables and macros (the item names them when a model uses them). See the tool's manual for everything else: rcn-sd-manual.html beside the tool."
+    },
+    {
+      "type": "markdown",
+      "id": "628be805f7582ca2",
+      "text": "*Marc Pierson and Claude Opus 5.5 · November 2026*",
+      "attribution": true
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "About Rcnsd Plugin",
+        "story": []
+      },
+      "date": 1795219200000,
+      "author": "Marc Pierson with Claude Opus 5.5"
+    },
+    {
+      "type": "add",
+      "id": "628be805f7582ca2",
+      "item": {
+        "type": "markdown",
+        "id": "628be805f7582ca2",
+        "text": "*Marc Pierson and Claude Opus 5.5 · November 2026*",
+        "attribution": true
+      },
+      "date": 1795308624160
+    }
+  ]
+}

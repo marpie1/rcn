@@ -1,0 +1,609 @@
+{
+  "title": "Try the New Mech Blocks",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000101",
+      "text": "Each Mech item on this page uses blocks from the Block Census, the 32 new blocks and 6 extensions proposed to Ward Cunningham from a reading of the scripts in his assets repo. Ward's published Mech does not have them yet. The Mech Blocks item just below brings them: on any page that has a Mech Blocks item, every Mech item runs with Ward's blocks plus the new ones, and says so in small grey letters underneath."
+    },
+    {
+      "type": "mechblocks",
+      "id": "5a17e00000000102",
+      "text": ""
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000103",
+      "text": "To use the new blocks on a page of your own, add a Mech Blocks item to it (Factory, then Mech Blocks), then write Mech items as usual. Fork this page to change the scripts and the data they read."
+    },
+    {
+      "type": "markdown",
+      "id": "5a17e00000000104",
+      "text": "## The data these scripts read"
+    },
+    {
+      "type": "pagefold",
+      "id": "5a17e00000000105",
+      "text": "stories"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000106",
+      "text": "Four score and seven years ago our fathers brought forth on this continent a new nation. See [[Welcome Visitors]]."
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000107",
+      "text": "This one points to [[Nowhere Page]], which no site in the neighborhood has."
+    },
+    {
+      "type": "pagefold",
+      "id": "5a17e00000000108",
+      "text": "places"
+    },
+    {
+      "type": "map",
+      "id": "5a17e00000000109",
+      "text": "48.7519, -122.4787 Bellingham City Hall\n48.7203, -122.5025 Fairhaven\n48.7341, -122.4862 Western Washington University"
+    },
+    {
+      "type": "code",
+      "id": "5a17e0000000010a",
+      "text": "V:births\nraise V:population which\nraise V:births\nV:population\nraise V:deaths which\nlower V:population"
+    },
+    {
+      "type": "pagefold",
+      "id": "5a17e0000000010b",
+      "text": "scripts"
+    },
+    {
+      "type": "markdown",
+      "id": "5a17e0000000010c",
+      "text": "## Reading this page"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e0000000010d",
+      "text": "FROM with no word reads this page. ITEMS keeps the items of one type, and MEASURE counts their words."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e0000000010e",
+      "text": "FROM\n ITEMS paragraph\n  MEASURE words"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e0000000010f",
+      "text": "FOLD keeps the items under one pagefold. LINKS reads the pages they link to, and TABLE shows them."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000110",
+      "text": "FROM\n FOLD stories\n  LINKS\n   TABLE"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000111",
+      "text": "MATCH pulls fields out of each line of the map with a template. DISTANCE around adds up the miles around the loop of places."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000112",
+      "text": "FROM\n ITEMS map\n  MATCH {lat}, {lon} {label}\n   DISTANCE around\n    TABLE"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000113",
+      "text": "JOURNAL reads this page's history. GROUP type gathers the actions by kind, and OUTLINE shows the groups. Click a group to open it."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000114",
+      "text": "FROM\n JOURNAL\n  GROUP type\n   OUTLINE"
+    },
+    {
+      "type": "markdown",
+      "id": "5a17e00000000115",
+      "text": "## Graphs"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000116",
+      "text": "GRAPH freeform reads the lines in the code item above as a graph: births raise population, population raises births and deaths, deaths lower population. LOOPS finds the two loops in it."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000117",
+      "text": "FROM\n ITEMS code\n  GRAPH freeform\n   LOOPS\n    TABLE"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000118",
+      "text": "REACH keeps what lies one step down from deaths. PARTS splits what is left into pieces that are not joined, and SCHEMA says which kinds of nodes and links are there."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000119",
+      "text": "FROM\n ITEMS code\n  GRAPH freeform\n   REACH 1 down from deaths\n    PARTS\n     SCHEMA\n      OUTLINE"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e0000000011a",
+      "text": "STYLE colors the graph, and PREVIEW graph lays it out on a new page beside this one. Click ▶ to make it."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e0000000011b",
+      "text": "CLICK\n FROM\n  ITEMS code\n   GRAPH freeform\n    STYLE\n     V: fillcolor=lightblue\n    PREVIEW graph"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e0000000011c",
+      "text": "TICK runs again every second, and REVEAL shows one more node of the graph each time."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e0000000011d",
+      "text": "FROM\n ITEMS code\n  GRAPH freeform\n   TICK 3\n    REVEAL\n     TABLE"
+    },
+    {
+      "type": "markdown",
+      "id": "5a17e0000000011e",
+      "text": "## People in the loop, and checking"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e0000000011f",
+      "text": "CHOOSE puts a checkbox in front of each linked page. Untick one, then click ▶, and SHOW titles opens the ones still ticked."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000120",
+      "text": "FROM\n LINKS\n  CHOOSE\n   CLICK\n    SHOW titles"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000121",
+      "text": "CHECK links looks for every page this page links to across the neighborhood, and marks the ones nobody has. Click ▶ to check. Nowhere Page should come up in trouble."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000122",
+      "text": "CLICK\n NEIGHBORS\n FROM\n  CHECK links"
+    },
+    {
+      "type": "paragraph",
+      "id": "5a17e00000000123",
+      "text": "PREVIEW with a body describes the page to make: the first line is its title, then one line for each item."
+    },
+    {
+      "type": "mech",
+      "id": "5a17e00000000124",
+      "text": "CLICK\n FROM\n  LINKS\n   PREVIEW\n    Links Found\n    paragraph The pages linked from Try the New Mech Blocks.\n    references"
+    },
+    {
+      "type": "markdown",
+      "id": "5a17e00000000125",
+      "text": "*Marc Pierson and Claude Opus 5.5 · October 2026*",
+      "attribution": true
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "Try the New Mech Blocks",
+        "story": []
+      },
+      "date": 1792929600000,
+      "author": "Marc Pierson with Claude Opus 5.5"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000101",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000101",
+        "text": "Each Mech item on this page uses blocks from the Block Census, the 32 new blocks and 6 extensions proposed to Ward Cunningham from a reading of the scripts in his assets repo. Ward's published Mech does not have them yet. The Mech Blocks item just below brings them: on any page that has a Mech Blocks item, every Mech item runs with Ward's blocks plus the new ones, and says so in small grey letters underneath."
+      },
+      "date": 1792929600001
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000102",
+      "item": {
+        "type": "mechblocks",
+        "id": "5a17e00000000102",
+        "text": ""
+      },
+      "date": 1792929600002,
+      "after": "5a17e00000000101"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000103",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000103",
+        "text": "To use the new blocks on a page of your own, add a Mech Blocks item to it (Factory, then Mech Blocks), then write Mech items as usual. Fork this page to change the scripts and the data they read."
+      },
+      "date": 1792929600003,
+      "after": "5a17e00000000102"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000104",
+      "item": {
+        "type": "markdown",
+        "id": "5a17e00000000104",
+        "text": "## The data these scripts read"
+      },
+      "date": 1792929600004,
+      "after": "5a17e00000000103"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000105",
+      "item": {
+        "type": "pagefold",
+        "id": "5a17e00000000105",
+        "text": "stories"
+      },
+      "date": 1792929600005,
+      "after": "5a17e00000000104"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000106",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000106",
+        "text": "Four score and seven years ago our fathers brought forth on this continent a new nation. See [[Welcome Visitors]]."
+      },
+      "date": 1792929600006,
+      "after": "5a17e00000000105"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000107",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000107",
+        "text": "This one points to [[Nowhere Page]], which no site in the neighborhood has."
+      },
+      "date": 1792929600007,
+      "after": "5a17e00000000106"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000108",
+      "item": {
+        "type": "pagefold",
+        "id": "5a17e00000000108",
+        "text": "places"
+      },
+      "date": 1792929600008,
+      "after": "5a17e00000000107"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000109",
+      "item": {
+        "type": "map",
+        "id": "5a17e00000000109",
+        "text": "48.7519, -122.4787 Bellingham City Hall\n48.7203, -122.5025 Fairhaven\n48.7341, -122.4862 Western Washington University"
+      },
+      "date": 1792929600009,
+      "after": "5a17e00000000108"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010a",
+      "item": {
+        "type": "code",
+        "id": "5a17e0000000010a",
+        "text": "V:births\nraise V:population which\nraise V:births\nV:population\nraise V:deaths which\nlower V:population"
+      },
+      "date": 1792929600010,
+      "after": "5a17e00000000109"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010b",
+      "item": {
+        "type": "pagefold",
+        "id": "5a17e0000000010b",
+        "text": "scripts"
+      },
+      "date": 1792929600011,
+      "after": "5a17e0000000010a"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010c",
+      "item": {
+        "type": "markdown",
+        "id": "5a17e0000000010c",
+        "text": "## Reading this page"
+      },
+      "date": 1792929600012,
+      "after": "5a17e0000000010b"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010d",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e0000000010d",
+        "text": "FROM with no word reads this page. ITEMS keeps the items of one type, and MEASURE counts their words."
+      },
+      "date": 1792929600013,
+      "after": "5a17e0000000010c"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010e",
+      "item": {
+        "type": "mech",
+        "id": "5a17e0000000010e",
+        "text": "FROM\n ITEMS paragraph\n  MEASURE words"
+      },
+      "date": 1792929600014,
+      "after": "5a17e0000000010d"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000010f",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e0000000010f",
+        "text": "FOLD keeps the items under one pagefold. LINKS reads the pages they link to, and TABLE shows them."
+      },
+      "date": 1792929600015,
+      "after": "5a17e0000000010e"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000110",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000110",
+        "text": "FROM\n FOLD stories\n  LINKS\n   TABLE"
+      },
+      "date": 1792929600016,
+      "after": "5a17e0000000010f"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000111",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000111",
+        "text": "MATCH pulls fields out of each line of the map with a template. DISTANCE around adds up the miles around the loop of places."
+      },
+      "date": 1792929600017,
+      "after": "5a17e00000000110"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000112",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000112",
+        "text": "FROM\n ITEMS map\n  MATCH {lat}, {lon} {label}\n   DISTANCE around\n    TABLE"
+      },
+      "date": 1792929600018,
+      "after": "5a17e00000000111"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000113",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000113",
+        "text": "JOURNAL reads this page's history. GROUP type gathers the actions by kind, and OUTLINE shows the groups. Click a group to open it."
+      },
+      "date": 1792929600019,
+      "after": "5a17e00000000112"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000114",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000114",
+        "text": "FROM\n JOURNAL\n  GROUP type\n   OUTLINE"
+      },
+      "date": 1792929600020,
+      "after": "5a17e00000000113"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000115",
+      "item": {
+        "type": "markdown",
+        "id": "5a17e00000000115",
+        "text": "## Graphs"
+      },
+      "date": 1792929600021,
+      "after": "5a17e00000000114"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000116",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000116",
+        "text": "GRAPH freeform reads the lines in the code item above as a graph: births raise population, population raises births and deaths, deaths lower population. LOOPS finds the two loops in it."
+      },
+      "date": 1792929600022,
+      "after": "5a17e00000000115"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000117",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000117",
+        "text": "FROM\n ITEMS code\n  GRAPH freeform\n   LOOPS\n    TABLE"
+      },
+      "date": 1792929600023,
+      "after": "5a17e00000000116"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000118",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000118",
+        "text": "REACH keeps what lies one step down from deaths. PARTS splits what is left into pieces that are not joined, and SCHEMA says which kinds of nodes and links are there."
+      },
+      "date": 1792929600024,
+      "after": "5a17e00000000117"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000119",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000119",
+        "text": "FROM\n ITEMS code\n  GRAPH freeform\n   REACH 1 down from deaths\n    PARTS\n     SCHEMA\n      OUTLINE"
+      },
+      "date": 1792929600025,
+      "after": "5a17e00000000118"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011a",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e0000000011a",
+        "text": "STYLE colors the graph, and PREVIEW graph lays it out on a new page beside this one. Click ▶ to make it."
+      },
+      "date": 1792929600026,
+      "after": "5a17e00000000119"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011b",
+      "item": {
+        "type": "mech",
+        "id": "5a17e0000000011b",
+        "text": "CLICK\n FROM\n  ITEMS code\n   GRAPH freeform\n    STYLE\n     V: fillcolor=lightblue\n    PREVIEW graph"
+      },
+      "date": 1792929600027,
+      "after": "5a17e0000000011a"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011c",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e0000000011c",
+        "text": "TICK runs again every second, and REVEAL shows one more node of the graph each time."
+      },
+      "date": 1792929600028,
+      "after": "5a17e0000000011b"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011d",
+      "item": {
+        "type": "mech",
+        "id": "5a17e0000000011d",
+        "text": "FROM\n ITEMS code\n  GRAPH freeform\n   TICK 3\n    REVEAL\n     TABLE"
+      },
+      "date": 1792929600029,
+      "after": "5a17e0000000011c"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011e",
+      "item": {
+        "type": "markdown",
+        "id": "5a17e0000000011e",
+        "text": "## People in the loop, and checking"
+      },
+      "date": 1792929600030,
+      "after": "5a17e0000000011d"
+    },
+    {
+      "type": "add",
+      "id": "5a17e0000000011f",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e0000000011f",
+        "text": "CHOOSE puts a checkbox in front of each linked page. Untick one, then click ▶, and SHOW titles opens the ones still ticked."
+      },
+      "date": 1792929600031,
+      "after": "5a17e0000000011e"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000120",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000120",
+        "text": "FROM\n LINKS\n  CHOOSE\n   CLICK\n    SHOW titles"
+      },
+      "date": 1792929600032,
+      "after": "5a17e0000000011f"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000121",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000121",
+        "text": "CHECK links looks for every page this page links to across the neighborhood, and marks the ones nobody has. Click ▶ to check. Nowhere Page should come up in trouble."
+      },
+      "date": 1792929600033,
+      "after": "5a17e00000000120"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000122",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000122",
+        "text": "CLICK\n NEIGHBORS\n FROM\n  CHECK links"
+      },
+      "date": 1792929600034,
+      "after": "5a17e00000000121"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000123",
+      "item": {
+        "type": "paragraph",
+        "id": "5a17e00000000123",
+        "text": "PREVIEW with a body describes the page to make: the first line is its title, then one line for each item."
+      },
+      "date": 1792929600035,
+      "after": "5a17e00000000122"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000124",
+      "item": {
+        "type": "mech",
+        "id": "5a17e00000000124",
+        "text": "CLICK\n FROM\n  LINKS\n   PREVIEW\n    Links Found\n    paragraph The pages linked from Try the New Mech Blocks.\n    references"
+      },
+      "date": 1792929600036,
+      "after": "5a17e00000000123"
+    },
+    {
+      "type": "add",
+      "id": "5a17e00000000125",
+      "item": {
+        "type": "markdown",
+        "id": "5a17e00000000125",
+        "text": "*Marc Pierson and Claude Opus 5.5 · October 2026*",
+        "attribution": true
+      },
+      "date": 1792929600037,
+      "after": "5a17e00000000124"
+    }
+  ]
+}

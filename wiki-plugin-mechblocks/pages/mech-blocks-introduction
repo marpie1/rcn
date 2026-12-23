@@ -1,0 +1,465 @@
+{
+  "title": "Mech Blocks Introduction",
+  "story": [
+    {
+      "type": "markdown",
+      "text": "Mech Blocks lets you build a small wiki program by snapping blocks together, the way children build programs in Scratch. It sits on top of Mech, which Ward Cunningham wrote so that a FedWiki page can carry a little program that runs when you read it.",
+      "id": "2fb2191eab09ebf9"
+    },
+    {
+      "type": "markdown",
+      "id": "df37a1c4257faee9",
+      "text": "*Marc Pierson and Claude Opus 5.5 · October 2026*",
+      "attribution": true
+    },
+    {
+      "type": "markdown",
+      "text": "It changes nothing in Mech itself. It comes two ways: as one web page, `tools/mech-blocks.html`, that you open in a browser, and as a wiki plugin, `wiki-plugin-mechblocks`, which puts a Mech Blocks item beside the Mech items on a FedWiki page.",
+      "id": "f4d26f82177c95da"
+    },
+    {
+      "type": "markdown",
+      "text": "## What Mech does",
+      "id": "afb3d77d3a72ecb7"
+    },
+    {
+      "type": "markdown",
+      "text": "A Mech program is a few lines of capital words. Each line is a block that does one thing. A line indented under another line belongs to it. Ward's handbook at mech.fed.wiki has about sixty of them.",
+      "id": "1886d0f7604586ef"
+    },
+    {
+      "type": "code",
+      "text": "CLICK\n NEIGHBORS fed.wiki\n WALK 10 steps\n PREVIEW graph",
+      "id": "285fb577476d2199"
+    },
+    {
+      "type": "markdown",
+      "text": "Read it top to bottom. CLICK puts a ▶ button on the page and waits. NEIGHBORS gathers the list of every page on the nearby wiki sites. WALK follows links through those pages ten steps at a time and keeps what it finds as small graphs. PREVIEW graph opens those graphs as a page you can look at.",
+      "id": "4bd6fd0096805f34"
+    },
+    {
+      "type": "markdown",
+      "text": "The blocks pass things to each other through a shared notebook that Mech calls \"state\". NEIGHBORS writes the neighborhood into it. WALK reads the neighborhood and writes graphs. PREVIEW reads the graphs. Put WALK before NEIGHBORS and WALK finds nothing to read.",
+      "id": "1f5bb899b12141c9"
+    },
+    {
+      "type": "markdown",
+      "text": "## Why blocks",
+      "id": "c6c4833a11ab7e20"
+    },
+    {
+      "type": "markdown",
+      "text": "Typing these lines is easy for Ward and hard for nearly everyone else. Spaces matter, the capital words have to be spelled exactly, and a mistake only shows up after you click ▶.",
+      "id": "13eda31cbc38397c"
+    },
+    {
+      "type": "markdown",
+      "text": "Mech Blocks keeps Ward's text exactly as it is and puts a second view beside it. You drag blocks instead of typing, and the text rewrites itself as you go. The text is still what FedWiki stores, so a script built from blocks runs anywhere Mech runs.",
+      "id": "ef3a92f742a91c4f"
+    },
+    {
+      "type": "markdown",
+      "text": "## What you see",
+      "id": "76b4670115e184a4"
+    },
+    {
+      "type": "markdown",
+      "text": "Every block says what it **needs** and what it **makes**, with a small picture and a word. WALK says \"needs 🏘 neighborhood\" and \"makes 🔗 aspect\". When the picture you need is made by a block above you, the block fits.",
+      "id": "1947c68da1ba4639"
+    },
+    {
+      "type": "markdown",
+      "text": "Three lamps above the script answer three plain questions:",
+      "id": "2ea5dc8a65facc85"
+    },
+    {
+      "type": "markdown",
+      "text": "- **Fits together**: does every block have what it needs?\n- **Ready to start**: can anyone start it, not just the page owner?\n- **Ends in a result**: will something show at the end?",
+      "id": "538f658459422531"
+    },
+    {
+      "type": "markdown",
+      "text": "In **beginner mode**, blocks that cannot go at the blue \"next block goes here\" line are greyed out, and a block that would not fit cannot be dropped. The tool says why: \"WALK expects neighborhood, like from NEIGHBORS.\"",
+      "id": "7898171a5d5c0d70"
+    },
+    {
+      "type": "markdown",
+      "text": "## Try it in three minutes",
+      "id": "fc7e567c4981b4ca"
+    },
+    {
+      "type": "markdown",
+      "text": "1. Open `tools/mech-blocks.html`. Clear the text box on the right.\n2. Tap CLICK, then NEIGHBORS, then WALK, then PREVIEW in the block list on the left. Each one lands at the blue line.\n3. Watch the three lamps turn green, and the text on the right become the script above.\n4. Now drag WALK above NEIGHBORS. Beginner mode refuses and tells you why.\n5. Turn beginner mode off and try again. This time the drop goes through, the bar turns amber, and the lamps go out with the reason.",
+      "id": "83ea6a1c61c84aa7"
+    },
+    {
+      "type": "markdown",
+      "text": "## In the wiki",
+      "id": "a45e6fec3e1be21f"
+    },
+    {
+      "type": "markdown",
+      "text": "On a site with the plugin, place a Mech Blocks item on a page that has Mech items. For each Mech item it offers:",
+      "id": "d5f795c73be41e6f"
+    },
+    {
+      "type": "markdown",
+      "text": "- **Edit in blocks**: the block view in a new window. **Save to wiki** puts the script back into the Mech item, where Ward's Mech runs it as usual.\n- **Watch it run**: runs the script with Ward's own blocks, and draws the shared notebook as it fills. There is an oval for each thing the blocks pass along, a solid line from the block that wrote it, and a dashed line to each block that read it.\n- **Graph Tool**: once a run has made graphs, draws them in the RCN Graph Tool.",
+      "id": "df5b34c07e91998b"
+    },
+    {
+      "type": "markdown",
+      "text": "The plugin also answers `PLUGIN rcn` with blocks for RCN data on the site: `PROJECTIONS`, `PROJECTION` for Layer 1 folders, `BADGES` for SODOTO badges, and `TEACHERS` for who could teach whom.",
+      "id": "1c783c1315ea88ac"
+    },
+    {
+      "type": "markdown",
+      "text": "## What it cannot promise",
+      "id": "08d98f92fc0c0131"
+    },
+    {
+      "type": "markdown",
+      "text": "Green lamps mean the script is put together right. They cannot promise a result, because some things only show up when it runs: a wiki site that does not answer, an empty neighborhood, a sensor that is off. Mech's own ✖︎ messages cover those.",
+      "id": "65729b9213669e2c"
+    },
+    {
+      "type": "markdown",
+      "text": "The page on its own does not run Mech. In the wiki, Watch it run does, or copy the text into any Mech item.",
+      "id": "9dab1cc0557ef530"
+    },
+    {
+      "type": "markdown",
+      "text": "## Where it came from",
+      "id": "79896cc209144519"
+    },
+    {
+      "type": "markdown",
+      "text": "Ward named three inspirations: Scratch, where blocks only fit where they belong; Snap!, where blocks pass data to each other; and Etoys, where you pull pieces from the things on the screen. Mech Blocks borrows one idea from each, and its checks use the trouble messages from Ward's own code, applied before running instead of after.",
+      "id": "77e3b5824c324f59"
+    },
+    {
+      "type": "markdown",
+      "text": "The [[Mech Blocks Manual]] explains every part of the screen. The [[Mech Blocks Reference]] lists every block with what it needs and makes. [[About Mechblocks Plugin]] has working examples to click.",
+      "id": "06e3d0ae9ede7915"
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "Mech Blocks Introduction",
+        "story": []
+      },
+      "date": 1791173585078,
+      "author": "Marc Pierson with Claude Opus 5.5"
+    },
+    {
+      "type": "add",
+      "id": "2fb2191eab09ebf9",
+      "item": {
+        "type": "markdown",
+        "id": "2fb2191eab09ebf9",
+        "text": "Mech Blocks lets you build a small wiki program by snapping blocks together, the way children build programs in Scratch. It sits on top of Mech, which Ward Cunningham wrote so that a FedWiki page can carry a little program that runs when you read it."
+      },
+      "date": 1791173585079
+    },
+    {
+      "type": "add",
+      "id": "f4d26f82177c95da",
+      "item": {
+        "type": "markdown",
+        "id": "f4d26f82177c95da",
+        "text": "It changes nothing in Mech itself. It comes two ways: as one web page, `tools/mech-blocks.html`, that you open in a browser, and as a wiki plugin, `wiki-plugin-mechblocks`, which puts a Mech Blocks item beside the Mech items on a FedWiki page."
+      },
+      "date": 1791173585080,
+      "after": "2fb2191eab09ebf9"
+    },
+    {
+      "type": "add",
+      "id": "afb3d77d3a72ecb7",
+      "item": {
+        "type": "markdown",
+        "id": "afb3d77d3a72ecb7",
+        "text": "## What Mech does"
+      },
+      "date": 1791173585081,
+      "after": "f4d26f82177c95da"
+    },
+    {
+      "type": "add",
+      "id": "1886d0f7604586ef",
+      "item": {
+        "type": "markdown",
+        "id": "1886d0f7604586ef",
+        "text": "A Mech program is a few lines of capital words. Each line is a block that does one thing. A line indented under another line belongs to it. Ward's handbook at mech.fed.wiki has about sixty of them."
+      },
+      "date": 1791173585082,
+      "after": "afb3d77d3a72ecb7"
+    },
+    {
+      "type": "add",
+      "id": "285fb577476d2199",
+      "item": {
+        "type": "code",
+        "id": "285fb577476d2199",
+        "text": "CLICK\n NEIGHBORS fed.wiki\n WALK 10 steps\n PREVIEW graph"
+      },
+      "date": 1791173585083,
+      "after": "1886d0f7604586ef"
+    },
+    {
+      "type": "add",
+      "id": "4bd6fd0096805f34",
+      "item": {
+        "type": "markdown",
+        "id": "4bd6fd0096805f34",
+        "text": "Read it top to bottom. CLICK puts a ▶ button on the page and waits. NEIGHBORS gathers the list of every page on the nearby wiki sites. WALK follows links through those pages ten steps at a time and keeps what it finds as small graphs. PREVIEW graph opens those graphs as a page you can look at."
+      },
+      "date": 1791173585084,
+      "after": "285fb577476d2199"
+    },
+    {
+      "type": "add",
+      "id": "1f5bb899b12141c9",
+      "item": {
+        "type": "markdown",
+        "id": "1f5bb899b12141c9",
+        "text": "The blocks pass things to each other through a shared notebook that Mech calls \"state\". NEIGHBORS writes the neighborhood into it. WALK reads the neighborhood and writes graphs. PREVIEW reads the graphs. Put WALK before NEIGHBORS and WALK finds nothing to read."
+      },
+      "date": 1791173585085,
+      "after": "4bd6fd0096805f34"
+    },
+    {
+      "type": "add",
+      "id": "c6c4833a11ab7e20",
+      "item": {
+        "type": "markdown",
+        "id": "c6c4833a11ab7e20",
+        "text": "## Why blocks"
+      },
+      "date": 1791173585086,
+      "after": "1f5bb899b12141c9"
+    },
+    {
+      "type": "add",
+      "id": "13eda31cbc38397c",
+      "item": {
+        "type": "markdown",
+        "id": "13eda31cbc38397c",
+        "text": "Typing these lines is easy for Ward and hard for nearly everyone else. Spaces matter, the capital words have to be spelled exactly, and a mistake only shows up after you click ▶."
+      },
+      "date": 1791173585087,
+      "after": "c6c4833a11ab7e20"
+    },
+    {
+      "type": "add",
+      "id": "ef3a92f742a91c4f",
+      "item": {
+        "type": "markdown",
+        "id": "ef3a92f742a91c4f",
+        "text": "Mech Blocks keeps Ward's text exactly as it is and puts a second view beside it. You drag blocks instead of typing, and the text rewrites itself as you go. The text is still what FedWiki stores, so a script built from blocks runs anywhere Mech runs."
+      },
+      "date": 1791173585088,
+      "after": "13eda31cbc38397c"
+    },
+    {
+      "type": "add",
+      "id": "76b4670115e184a4",
+      "item": {
+        "type": "markdown",
+        "id": "76b4670115e184a4",
+        "text": "## What you see"
+      },
+      "date": 1791173585089,
+      "after": "ef3a92f742a91c4f"
+    },
+    {
+      "type": "add",
+      "id": "1947c68da1ba4639",
+      "item": {
+        "type": "markdown",
+        "id": "1947c68da1ba4639",
+        "text": "Every block says what it **needs** and what it **makes**, with a small picture and a word. WALK says \"needs 🏘 neighborhood\" and \"makes 🔗 aspect\". When the picture you need is made by a block above you, the block fits."
+      },
+      "date": 1791173585090,
+      "after": "76b4670115e184a4"
+    },
+    {
+      "type": "add",
+      "id": "2ea5dc8a65facc85",
+      "item": {
+        "type": "markdown",
+        "id": "2ea5dc8a65facc85",
+        "text": "Three lamps above the script answer three plain questions:"
+      },
+      "date": 1791173585091,
+      "after": "1947c68da1ba4639"
+    },
+    {
+      "type": "add",
+      "id": "538f658459422531",
+      "item": {
+        "type": "markdown",
+        "id": "538f658459422531",
+        "text": "- **Fits together**: does every block have what it needs?\n- **Ready to start**: can anyone start it, not just the page owner?\n- **Ends in a result**: will something show at the end?"
+      },
+      "date": 1791173585092,
+      "after": "2ea5dc8a65facc85"
+    },
+    {
+      "type": "add",
+      "id": "7898171a5d5c0d70",
+      "item": {
+        "type": "markdown",
+        "id": "7898171a5d5c0d70",
+        "text": "In **beginner mode**, blocks that cannot go at the blue \"next block goes here\" line are greyed out, and a block that would not fit cannot be dropped. The tool says why: \"WALK expects neighborhood, like from NEIGHBORS.\""
+      },
+      "date": 1791173585093,
+      "after": "538f658459422531"
+    },
+    {
+      "type": "add",
+      "id": "fc7e567c4981b4ca",
+      "item": {
+        "type": "markdown",
+        "id": "fc7e567c4981b4ca",
+        "text": "## Try it in three minutes"
+      },
+      "date": 1791173585094,
+      "after": "7898171a5d5c0d70"
+    },
+    {
+      "type": "add",
+      "id": "83ea6a1c61c84aa7",
+      "item": {
+        "type": "markdown",
+        "id": "83ea6a1c61c84aa7",
+        "text": "1. Open `tools/mech-blocks.html`. Clear the text box on the right.\n2. Tap CLICK, then NEIGHBORS, then WALK, then PREVIEW in the block list on the left. Each one lands at the blue line.\n3. Watch the three lamps turn green, and the text on the right become the script above.\n4. Now drag WALK above NEIGHBORS. Beginner mode refuses and tells you why.\n5. Turn beginner mode off and try again. This time the drop goes through, the bar turns amber, and the lamps go out with the reason."
+      },
+      "date": 1791173585095,
+      "after": "fc7e567c4981b4ca"
+    },
+    {
+      "type": "add",
+      "id": "a45e6fec3e1be21f",
+      "item": {
+        "type": "markdown",
+        "id": "a45e6fec3e1be21f",
+        "text": "## In the wiki"
+      },
+      "date": 1791173585096,
+      "after": "83ea6a1c61c84aa7"
+    },
+    {
+      "type": "add",
+      "id": "d5f795c73be41e6f",
+      "item": {
+        "type": "markdown",
+        "id": "d5f795c73be41e6f",
+        "text": "On a site with the plugin, place a Mech Blocks item on a page that has Mech items. For each Mech item it offers:"
+      },
+      "date": 1791173585097,
+      "after": "a45e6fec3e1be21f"
+    },
+    {
+      "type": "add",
+      "id": "df5b34c07e91998b",
+      "item": {
+        "type": "markdown",
+        "id": "df5b34c07e91998b",
+        "text": "- **Edit in blocks**: the block view in a new window. **Save to wiki** puts the script back into the Mech item, where Ward's Mech runs it as usual.\n- **Watch it run**: runs the script with Ward's own blocks, and draws the shared notebook as it fills. There is an oval for each thing the blocks pass along, a solid line from the block that wrote it, and a dashed line to each block that read it.\n- **Graph Tool**: once a run has made graphs, draws them in the RCN Graph Tool."
+      },
+      "date": 1791173585098,
+      "after": "d5f795c73be41e6f"
+    },
+    {
+      "type": "add",
+      "id": "1c783c1315ea88ac",
+      "item": {
+        "type": "markdown",
+        "id": "1c783c1315ea88ac",
+        "text": "The plugin also answers `PLUGIN rcn` with blocks for RCN data on the site: `PROJECTIONS`, `PROJECTION` for Layer 1 folders, `BADGES` for SODOTO badges, and `TEACHERS` for who could teach whom."
+      },
+      "date": 1791173585099,
+      "after": "df5b34c07e91998b"
+    },
+    {
+      "type": "add",
+      "id": "08d98f92fc0c0131",
+      "item": {
+        "type": "markdown",
+        "id": "08d98f92fc0c0131",
+        "text": "## What it cannot promise"
+      },
+      "date": 1791173585100,
+      "after": "1c783c1315ea88ac"
+    },
+    {
+      "type": "add",
+      "id": "65729b9213669e2c",
+      "item": {
+        "type": "markdown",
+        "id": "65729b9213669e2c",
+        "text": "Green lamps mean the script is put together right. They cannot promise a result, because some things only show up when it runs: a wiki site that does not answer, an empty neighborhood, a sensor that is off. Mech's own ✖︎ messages cover those."
+      },
+      "date": 1791173585101,
+      "after": "08d98f92fc0c0131"
+    },
+    {
+      "type": "add",
+      "id": "9dab1cc0557ef530",
+      "item": {
+        "type": "markdown",
+        "id": "9dab1cc0557ef530",
+        "text": "The page on its own does not run Mech. In the wiki, Watch it run does, or copy the text into any Mech item."
+      },
+      "date": 1791173585102,
+      "after": "65729b9213669e2c"
+    },
+    {
+      "type": "add",
+      "id": "79896cc209144519",
+      "item": {
+        "type": "markdown",
+        "id": "79896cc209144519",
+        "text": "## Where it came from"
+      },
+      "date": 1791173585103,
+      "after": "9dab1cc0557ef530"
+    },
+    {
+      "type": "add",
+      "id": "77e3b5824c324f59",
+      "item": {
+        "type": "markdown",
+        "id": "77e3b5824c324f59",
+        "text": "Ward named three inspirations: Scratch, where blocks only fit where they belong; Snap!, where blocks pass data to each other; and Etoys, where you pull pieces from the things on the screen. Mech Blocks borrows one idea from each, and its checks use the trouble messages from Ward's own code, applied before running instead of after."
+      },
+      "date": 1791173585104,
+      "after": "79896cc209144519"
+    },
+    {
+      "type": "add",
+      "id": "06e3d0ae9ede7915",
+      "item": {
+        "type": "markdown",
+        "id": "06e3d0ae9ede7915",
+        "text": "The [[Mech Blocks Manual]] explains every part of the screen. The [[Mech Blocks Reference]] lists every block with what it needs and makes. [[About Mechblocks Plugin]] has working examples to click."
+      },
+      "date": 1791173585105,
+      "after": "77e3b5824c324f59"
+    },
+    {
+      "type": "add",
+      "id": "df37a1c4257faee9",
+      "item": {
+        "type": "markdown",
+        "id": "df37a1c4257faee9",
+        "text": "*Marc Pierson and Claude Opus 5.5 · October 2026*",
+        "attribution": true
+      },
+      "date": 1791173585138,
+      "after": "2fb2191eab09ebf9"
+    }
+  ]
+}

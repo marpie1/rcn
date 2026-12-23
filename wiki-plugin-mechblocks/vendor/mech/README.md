@@ -1,0 +1,5 @@
+# Ward Cunningham's Mech interpreter, vendored
+
+These files come from `src/client/` of [WardCunningham/wiki-plugin-mech](https://github.com/WardCunningham/wiki-plugin-mech), MIT licence, see LICENSE. They are the `proposed-blocks` branch of a local clone: Ward's published 0.1.48-3 (commit 54b7695, with a028b4b) plus the Block Census blocks in `proposed.js`, small extensions in `blocks.js` (FROM, PREVIEW, NEIGHBORS, FILE, SHOW, and a page-key fallback for older wiki-clients) and `dotify` reading Graphviz node styles in `library.js`. `PROPOSED.md` on that branch explains them to Ward.
+
+Mech Blocks bundles them so "Watch it run" can record which block reads and writes each piece of state, and so Mech items on a page with a Mech Blocks item can run the new blocks before Ward's plugin has them. The one import swapped at build time is `./mech.js`, which registers Ward's plugin as a side effect; `src/mech-shim.mjs` supplies its three helpers instead, so loading Mech Blocks never replaces Ward's plugin.

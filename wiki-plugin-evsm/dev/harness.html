@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Test page for wiki-plugin-evsm without a wiki: http://localhost:8765/wiki-plugin-evsm/dev/harness.html
+     Loads the About page, stands in for the few wiki-client calls the plugin uses, and logs saves. -->
+<html><head><meta charset="utf-8"><title>evsm harness</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>body{font-family:system-ui;background:#eee} .page{width:430px;background:#fff;margin:20px;padding:16px 24px;box-shadow:0 0 4px #999}</style>
+</head><body>
+<div class="page" id="about-evsm-plugin" data-key="k1" data-title="About Evsm Plugin"><h1>About Evsm Plugin</h1><div class="story"></div></div>
+<pre id="log"></pre>
+<script>
+window.plugins = {}; window.isOwner = true
+let page
+const log = t => { document.getElementById('log').textContent += t + '\n'; console.log('[harness] ' + t) }
+window.wiki = {
+  lineup: { atKey: () => ({ getRawPage: () => page }) },
+  pageHandler: { put: ($p, action) => { action.date = Date.now(); page.journal.push(JSON.parse(JSON.stringify(action))); log('put ' + action.type + ' ' + action.item.text) } },
+  textEditor: () => log('textEditor')
+}
+fetch('../pages/about-evsm-plugin').then(r => r.json()).then(p => {
+  page = p
+  $('.page').data('title', p.title)
+  const s = document.createElement('script'); s.src = '../client/evsm.js?' + Date.now()
+  s.onload = () => {
+    for (const item of p.story) {
+      const $item = $('<div class="item">').addClass(item.type).appendTo('.story')
+      if (item.type === 'evsm') { window.plugins.evsm.emit($item, item); window.plugins.evsm.bind($item, item) }
+      else $item.text(item.text)
+    }
+    log('ready')
+  }
+  document.body.appendChild(s)
+})
+</script></body></html>
